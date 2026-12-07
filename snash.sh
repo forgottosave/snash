@@ -14,7 +14,7 @@
 ##### GLOBAL VARs
 VERSION=1.5
 # game fixed
-SPF=170 # milliseconds per frame
+SPF=195 # milliseconds per frame
 Y_MAX=16
 X_MAX=32
 DRAW_INITIAL_BOARD=true
@@ -273,8 +273,8 @@ increase_score()  {
 		LEVEL=$(($LEVEL + 1))
 		NEXT_LEVEL=$(($NEXT_LEVEL + 1000))
 		# level effects (more speed and more bad-apple-penalty)
-		SPF=$(($SPF - 4))
-		[[ $SPF -le 10 ]] && SPF=10 # keep the same lower bound as -d
+		SPF=$(($SPF - 5))
+		[[ $SPF -le 80 ]] && SPF=80 # keep the same lower bound as -d
 		APL_MINUS=$((-10 * $LEVEL))
 		# set how long level up text should be shown
 		LEVEL_MSG_UNTIL=$(($(date +%s%N) + 6000000000))
