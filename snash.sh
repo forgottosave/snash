@@ -12,7 +12,7 @@
 #!/bin/bash
 
 ##### GLOBAL VARs
-VERSION=1.4
+VERSION=1.5
 # game fixed
 SPF=170 # milliseconds per frame
 Y_MAX=16
@@ -357,28 +357,29 @@ startup() {
 # calculates and loads one frame
 # @return 0 if dead, 1 if alive after frame
 loadframe() {
-	printf "\033[1D"
+    printf "\033[1D"
     # print score
     printf "\033[1A\033[K"
     echo -e "${GRN} <<<  \033[0m${SCORE}${GRN}  >>>\033[0m"
     #echo "frame=$var, input=$input, DIR=$DIR, SCORE=$SCORE"
-	# frame
     printf "\033[s"
+
+    # catch user input
+    printf "\033[u"
+    read -n 1 -s -t .02 input
+    if [[ $? -le 128 ]]; then
+        DIR="$input";
+    fi
+    # update game state
     update_pos
     if player_dead && [[ ! $DIR == "" ]]; then
-         return 0
-	fi
+        return 0
+    fi
     update_player
     update_apple "$var"
     show_combo
     printf "\033[u"
-    # catch user input
-    read -n 1 -s -t .02 input
-    if [[ $? -gt 128 ]]; then
-		return 1
-	fi
-    DIR="$input";
-	return 1
+    return 1
 }
 
 ##### GAME
